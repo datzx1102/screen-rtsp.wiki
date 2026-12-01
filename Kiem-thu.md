@@ -1,6 +1,6 @@
 # Kiểm thử và nghiệm thu
 
-Chạy các lệnh tại thư mục gốc của repo sau khi cài [các gói build](Bien-dich-va-dong-goi).
+Chạy các lệnh tại thư mục gốc của repo sau khi cài [các gói build](https://github.com/datzx1102/screen-rtsp/wiki/Bien-dich-va-dong-goi).
 
 ```sh
 sudo apt install shellcheck python3-flake8 desktop-file-utils
@@ -25,7 +25,7 @@ version=$(cargo metadata --no-deps --locked --format-version 1 | python3 -c 'imp
 
 Bài X11 chạy Xvfb riêng, dựng hai màn hình cạnh nhau rồi kiểm tra pixel, kích thước, codec, đổi nội dung khi đang xem, hai client và kết nối lại. Bài portal chạy D-Bus riêng để kiểm tra yêu cầu chọn đúng một màn hình, hủy hộp thoại và thu hồi quyền. Có thể truyền đường dẫn binary release vào cả hai script.
 
-Khi nghiệm thu trên desktop thật, mở luồng trong client, di chuyển một cửa sổ trên màn hình đã chọn rồi đối chiếu với bản xem trước. Kết quả đã chạy trên máy phát nằm trong [nhật ký nghiệm thu](Nhat-ky-nghiem-thu).
+Khi nghiệm thu trên desktop thật, mở luồng trong client, di chuyển một cửa sổ trên màn hình đã chọn rồi đối chiếu với bản xem trước. Kết quả đã chạy trên máy phát nằm trong [nhật ký nghiệm thu](https://github.com/datzx1102/screen-rtsp/wiki/Nhat-ky-nghiem-thu).
 
 ## Ma trận nghiệm thu
 

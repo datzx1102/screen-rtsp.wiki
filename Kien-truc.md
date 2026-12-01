@@ -14,11 +14,11 @@
 
 `src/server.rs` tạo một RTP payloader riêng cho mỗi phiên RTSP ở `/screen`. `src/server/producer.rs` dùng chung pipeline capture/encode giữa các client, nối từng appsrc sau khung truy cập ngẫu nhiên và trả lại tài nguyên khi client cuối ngắt. `src/encoding.rs` chọn encoder, định dạng pixel và parser phát access unit có header ở IDR. CPU dùng I420 với x264/x265. GPU dùng NV12 với NVIDIA NVENC và thử một khung hình trước khi mở listener. GStreamer quản lý các kết nối RTSP. GLib xử lý tín hiệu thoát và theo dõi lúc desktop thu hồi quyền.
 
-[Đặc tả hành vi](Dac-ta) · [Kết quả nghiệm thu](Nhat-ky-nghiem-thu)
+[Đặc tả hành vi](https://github.com/datzx1102/screen-rtsp/wiki/Dac-ta) · [Kết quả nghiệm thu](https://github.com/datzx1102/screen-rtsp/wiki/Nhat-ky-nghiem-thu)
 
 ## Đóng gói
 
-Định dạng triển khai là AppImage Type 2 cho Ubuntu Desktop x86_64. `scripts/release-appimage.sh` build bằng Cargo và tạo hai tệp trong `dist/`. `packaging/AppRun` thiết lập môi trường để tiến trình phát tìm được GStreamer, các plugin và scanner trong gói. GTK4, PipeWire, desktop portal và driver dùng phiên bản của hệ điều hành đích. Quy trình build và kiểm tra checksum nằm ở trang [Biên dịch và đóng gói](Bien-dich-va-dong-goi).
+Định dạng triển khai là AppImage Type 2 cho Ubuntu Desktop x86_64. `scripts/release-appimage.sh` build bằng Cargo và tạo hai tệp trong `dist/`. `packaging/AppRun` thiết lập môi trường để tiến trình phát tìm được GStreamer, các plugin và scanner trong gói. GTK4, PipeWire, desktop portal và driver dùng phiên bản của hệ điều hành đích. Quy trình build và kiểm tra checksum nằm ở trang [Biên dịch và đóng gói](https://github.com/datzx1102/screen-rtsp/wiki/Bien-dich-va-dong-goi).
 
 Trên Ubuntu 22.04, bước đóng gói gọi `scripts/build-nvcodec.sh` để build plugin GStreamer 1.20 có hỗ trợ preset P4 khi driver NVIDIA chỉ cung cấp preset mới. Gói kèm mã nguồn, bản vá và thư viện mã hóa CPU. Máy build có thể tạo AppImage khi không có GPU. Máy phát chỉ cần GPU NVIDIA và driver NVENC khi người vận hành chọn NVIDIA.
 

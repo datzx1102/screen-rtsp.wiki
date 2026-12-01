@@ -7,7 +7,7 @@
 - 7 unit test Rust, 4 test CLI và 6 unit test Python đạt. Chạy rustfmt, Clippy, ShellCheck, Flake8 và kiểm tra tệp desktop đạt. Bài version phát hành phát hiện Cargo.toml từng bị sửa khi Cargo.lock sai. Script hiện xác minh cả hai tệp trước khi cập nhật.
 - X11 kiểm tra chọn màn hình, cổng bận, đổi màu, concurrent TCP/UDP, reconnect, nhịp RTP, thống kê khi có hai client và SIGTERM. GUI AppImage trên Ubuntu 22.04 x86_64 đạt trên CPU/NVENC. GUI của cùng gói trên rootfs Ubuntu 24.04.5 đạt bằng CPU, có kiểm tra hai tab, kích thước tùy chỉnh và RTCP của hai client. GUI tự động dùng Xvfb, AppImage chạy ở chế độ giải nén.
 - Portal D-Bus kiểm tra hủy và thu hồi quyền. Qua Sway/PipeWire thật với màn hình ảo, AppImage phát 408×306, giải mã RGB (0,254,0) rồi (0,0,252) sau khi đổi màu và kết nối lại. Lượt này chưa nghiệm thu trực quan trên GNOME Wayland vật lý.
-- Với FFmpeg 4.4.2, libavformat trả PTS đầu là AV_NOPTS_VALUE trước bước dò luồng, rồi suy ra 0,200 s trước 0,033 s sau bước dò mặc định. Kiểm tra RTP độc lập đối chiếu PLAY, thứ tự gói và timestamp thật. Cách [ghi MKV](Cau-hinh-luong) dùng `-analyzeduration 1 -probesize 32`; tệp MKV 2 giây có đúng 60 timestamp tăng dần ở cả hai codec trên TCP/UDP.
+- Với FFmpeg 4.4.2, libavformat trả PTS đầu là AV_NOPTS_VALUE trước bước dò luồng, rồi suy ra 0,200 s trước 0,033 s sau bước dò mặc định. Kiểm tra RTP độc lập đối chiếu PLAY, thứ tự gói và timestamp thật. Cách [ghi MKV](https://github.com/datzx1102/screen-rtsp/wiki/Cau-hinh-luong) dùng `-analyzeduration 1 -probesize 32`; tệp MKV 2 giây có đúng 60 timestamp tăng dần ở cả hai codec trên TCP/UDP.
 
 ## 01/12/2026 · Rà soát luồng nhiều người xem trên AppImage local 0.3.5
 

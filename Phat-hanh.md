@@ -16,4 +16,4 @@ sha256sum -c -- screen-rtsp-*.AppImage.sha256 &&
   ./screen-rtsp-*.AppImage --appimage-extract-and-run --version
 ```
 
-Tên tệp, tag và phiên bản chương trình phải khớp nhau. Ghi kết quả đã nghiệm thu vào [nhật ký](Nhat-ky-nghiem-thu). README dùng liên kết [bản phát hành mới nhất](https://github.com/datzx1102/screen-rtsp/releases/latest) cho mọi phiên bản.
+Tên tệp, tag và phiên bản chương trình phải khớp nhau. Ghi kết quả đã nghiệm thu vào [nhật ký](https://github.com/datzx1102/screen-rtsp/wiki/Nhat-ky-nghiem-thu). README dùng liên kết [bản phát hành mới nhất](https://github.com/datzx1102/screen-rtsp/releases/latest) cho mọi phiên bản.
