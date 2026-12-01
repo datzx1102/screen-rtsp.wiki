@@ -15,12 +15,14 @@ Trên X11, vùng pixel của màn hình được chọn theo bố trí RandR t�
 
 ## Giao diện và bản phát hành
 
+CLI và GUI dùng tiếng Anh, gồm trợ giúp, thông báo lỗi và thống kê. Tài liệu sử dụng viết bằng tiếng Việt và giữ nguyên tên lệnh, cờ và nhãn giao diện để người đọc dễ đối chiếu. Hộp thoại cấp quyền Wayland dùng ngôn ngữ do desktop quản lý.
+
 - Khi mở ứng dụng, cửa sổ cho phép chọn màn hình, IP lắng nghe, cổng, chuẩn video, bộ mã hóa, tốc độ khung hình và bitrate. Người dùng chủ động bắt đầu phát. Trên Wayland, desktop mở hộp thoại chọn màn hình sau thao tác bắt đầu.
 - Khi server lắng nghe thành công, cửa sổ hiển thị địa chỉ để người xem kết nối. Nếu khởi động thất bại, người dùng đọc được nguyên nhân và có thể chỉnh cấu hình rồi thử lại trong cùng cửa sổ.
 - Người dùng có thể dừng luồng hoặc đóng cửa sổ để kết thúc phiên phát. Sau khi dừng, có thể đổi màn hình hoặc cổng rồi phát tiếp.
 - Script release tạo AppImage và SHA-256 cho Ubuntu Desktop x86_64. Nhấp đúp mở GUI. Các lệnh CLI vẫn dùng được qua chính tệp AppImage.
 
-Tab Cài đặt và CLI cho phép giữ độ phân giải gốc, xuất 1920×1080 / 1280×720 hoặc nhập kích thước chẵn theo tỷ lệ bất kỳ. Tab Giám sát hiển thị kích thước thực, thời gian phiên, tổng gửi, CPU/NVENC, hàng đợi, độ trễ encoder và chi tiết TCP/UDP, trạng thái, IP, thời gian, báo cáo RTCP của từng client. GUI hiển thị mỗi giây số client đang PLAY, tốc độ khung và bitrate video thực đo, cùng số khung bị bỏ do hàng đợi quá tải từ đầu phiên. Dừng phát sẽ ẩn dòng thống kê.
+Tab **Settings** và CLI cho phép giữ độ phân giải gốc, xuất 1920×1080 / 1280×720 hoặc nhập kích thước chẵn theo tỷ lệ bất kỳ. Tab **Monitoring** hiển thị kích thước thực, thời gian phiên, tổng gửi, CPU/NVENC, hàng đợi, độ trễ encoder và chi tiết TCP/UDP, trạng thái, IP, thời gian, báo cáo RTCP của từng client. GUI hiển thị mỗi giây số client đang PLAY, tốc độ khung và bitrate video thực đo, cùng số khung bị bỏ do hàng đợi quá tải từ đầu phiên. Dừng phát sẽ ẩn dòng thống kê.
 
 ## Điều kiện nghiệm thu
 

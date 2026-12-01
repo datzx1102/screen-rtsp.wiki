@@ -1,6 +1,6 @@
 # Cấu hình luồng
 
-Các tùy chọn trong tab **Cài đặt** cũng có trên lệnh `serve`. Các ví dụ dưới đây chạy trong thư mục chỉ chứa một AppImage Screen RTSP. Thay `DP-6` bằng tên màn hình mà lệnh `list` hiển thị. Để thay đổi cấu hình trong GUI, bấm **Dừng phát** trước.
+Các tùy chọn trong tab **Settings** cũng có trên lệnh `serve`. Các ví dụ dưới đây chạy trong thư mục chỉ chứa một AppImage Screen RTSP. Thay `DP-6` bằng tên màn hình mà lệnh `list` hiển thị. Để thay đổi cấu hình trong GUI, bấm **Stop streaming** trước.
 
 | Tùy chọn | Cách dùng |
 | --- | --- |
@@ -11,6 +11,8 @@ Các tùy chọn trong tab **Cài đặt** cũng có trên lệnh `serve`. Các 
 | IP và cổng | Mặc định `--bind 127.0.0.1 --port 8554`, đường dẫn `/screen`. Để chia sẻ qua mạng LAN, dùng IP thật của máy phát. |
 
 Trên X11, vùng capture được tính khi bắt đầu. Dừng phát trước khi cắm, rút hoặc sắp xếp lại màn hình, sau đó chọn lại theo bố trí mới.
+
+Trong **Settings**, chọn **Output resolution → Custom** để hiện ô **Width × height (px)**. Ví dụ, nhập `3440x1440` cho màn hình siêu rộng hoặc `1080x1920` cho màn hình dọc. Sau khi bắt đầu phát và có client kết nối, mở **Monitoring** và đối chiếu kích thước ở **Output size**. Tra mọi cờ tương ứng, giá trị mặc định và khoảng hợp lệ trong [Tham chiếu CLI](https://github.com/datzx1102/screen-rtsp/wiki/Tham-chieu-CLI).
 
 ## Mã hóa bằng GPU
 

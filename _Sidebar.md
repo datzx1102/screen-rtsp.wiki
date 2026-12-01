@@ -2,6 +2,7 @@
 
 **Sử dụng**
 
+- [Tham chiếu CLI](https://github.com/datzx1102/screen-rtsp/wiki/Tham-chieu-CLI)
 - [Cấu hình luồng](https://github.com/datzx1102/screen-rtsp/wiki/Cau-hinh-luong)
 - [Giám sát](https://github.com/datzx1102/screen-rtsp/wiki/Giam-sat)
 

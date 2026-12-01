@@ -4,6 +4,7 @@
 
 | Bạn muốn làm gì? | Trang Wiki |
 | --- | --- |
+| Tra cứu lệnh, toàn bộ đối số, giá trị mặc định, giới hạn và cách xử lý lỗi | [Tham chiếu CLI](https://github.com/datzx1102/screen-rtsp/wiki/Tham-chieu-CLI) |
 | Chọn độ phân giải, dùng H.265 hoặc NVENC, xem qua LAN, ghi video ra tệp | [Cấu hình luồng](https://github.com/datzx1102/screen-rtsp/wiki/Cau-hinh-luong) |
 | Đọc FPS, bitrate, tải CPU, khung bị bỏ và báo cáo của từng client | [Giám sát](https://github.com/datzx1102/screen-rtsp/wiki/Giam-sat) |
 | Tra cứu hành vi của phần mềm và điều kiện nghiệm thu | [Đặc tả](https://github.com/datzx1102/screen-rtsp/wiki/Dac-ta) |

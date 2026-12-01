@@ -1,5 +1,11 @@
 # Nhật ký nghiệm thu
 
+## 01/12/2026 · Giao diện tiếng Anh cho 0.3.7
+
+- Trên bản dựng từ commit [3d91d1f](https://github.com/datzx1102/screen-rtsp/commit/3d91d1f7ff6fd3dd61b13c6958a733ab20f0c0b2), lint, 7 unit test Rust, 5 test CLI và 6 unit test Python đều đạt. Đã đối chiếu danh sách cờ trong trang tham chiếu với trợ giúp của binary. Bài portal trên D-Bus riêng xác nhận thông báo tiếng Anh khi hủy hoặc thu hồi quyền Wayland.
+- AppImage chạy trên X11 ảo với hai màn hình. Bài GUI khởi chạy với tùy chọn ngôn ngữ tiếng Việt của môi trường và thao tác được bằng nhãn tiếng Anh, gồm chọn màn hình, đổi độ phân giải, báo lỗi cổng bận, sao chép URL, dừng và đóng cửa sổ. [Ảnh tab Monitoring khi có hai client](https://github.com/datzx1102/screen-rtsp/wiki/Giam-sat)
+- Đã giải mã cả H.264 và H.265 trên CPU và NVIDIA NVENC qua RTSP. CLI hiển thị thống kê tiếng Anh khi client TCP và UDP cùng xem, và client kết nối lại vẫn giải mã đúng hình. [Quy trình phát hành trên GitHub Actions](https://github.com/datzx1102/screen-rtsp/actions/runs/46602708850)
+
 ## 01/12/2026 · Nghiệm thu toàn bộ 0.3.6
 
 - Bài hồi quy 1080p mới thất bại trên AppImage 0.3.5 khi H.265/CPU nhận khung phụ thuộc ngay sau khi client UDP vào giữa phiên. Bản 0.3.6 dùng một encoder, một bộ đóng gói RTP cho từng client và bắt đầu từ khung truy cập ngẫu nhiên có header.
