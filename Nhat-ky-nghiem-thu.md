@@ -1,5 +1,29 @@
 # Nhật ký nghiệm thu
 
+## 03/12/2026 · Tự động giới hạn luồng H.264 trên CPU
+
+Đo AppImage trên Xvfb 1920×1080, 30 FPS, 4000 kbit/s, một client TCP và bật thống kê. Bản thử chạy bằng cấu hình mặc định của lệnh `serve`, không truyền cờ giới hạn luồng. CPU là phần trăm tổng công suất 8 CPU logic mà tiến trình server sử dụng trong 5 giây sau giai đoạn kết nối.
+
+| Nội dung | CPU v0.3.7 | CPU tự động | Độ trễ mã hóa v0.3.7 → tự động |
+| --- | ---: | ---: | --- |
+| Kéo cửa sổ trên nền chữ | 17,97% | 11,28% | Khoảng 5–6 ms → 9–10 ms |
+| Cuộn chữ toàn màn hình | 21,04% | 14,41% | Khoảng 6 ms → 10 ms |
+
+Cả hai lượt trên bản tự động đạt 30 FPS và báo 0 khung bị bỏ. Độ trễ trong bảng chỉ tính thời gian mã hóa. Các cảnh thử tải cao ở 60 FPS có khung bị bỏ với cả hai cấu hình. H.265, kích thước chưa biết và video vượt khung 1080p30 dùng cơ chế chọn luồng của encoder theo mặc định.
+
+## 03/12/2026 · Thử nghiệm giảm CPU trên X11 ảo
+
+So sánh AppImage v0.3.7 với bản thử trên cùng máy 8 CPU logic và GPU NVIDIA. Mỗi lượt dùng Xvfb 1920×1080, nền có chữ và một cửa sổ chuyển động, một client RTSP/TCP trên localhost, 30 FPS, 4000 kbit/s và bật thống kê. Đo thời gian CPU của tiến trình server qua `/proc` trong 5 giây sau khi kết nối, chia cho thời gian thực và số CPU logic. Mỗi cấu hình trong bảng có một lượt đo. Các số liệu phụ thuộc nội dung và phần cứng.
+
+| Cấu hình | v0.3.7 | Bản thử | Kết quả quan sát |
+| --- | ---: | ---: | --- |
+| H.264 CPU | 18,20% | 11,34% | Bật Low CPU, đạt 30 FPS, không ghi nhận khung bị bỏ |
+| H.265 CPU | 43,61% | 33,49% | Bật Low CPU, có lúc còn 27 FPS, số khung bị bỏ ở cuối lượt tăng từ 5 lên 8 |
+| H.264 NVENC | 9,67% | 5,84% | Tự chọn BGRA, đạt 30 FPS, không ghi nhận khung bị bỏ |
+| H.265 NVENC | 9,62% | 5,84% | Tự chọn BGRA, đạt 30 FPS, không ghi nhận khung bị bỏ |
+
+Khi hạ H.264/CPU xuống 15 FPS và bật Low CPU, CPU tiến trình còn 7,19%. Các bài kiểm tra màu, kết nối lại, hai client TCP/UDP, hủy và thu hồi quyền portal giả lập, GUI AppImage và chuyển CPU/NVENC đều đạt. Phép đo này dùng nguồn tổng hợp.
+
 ## 01/12/2026 · Giao diện tiếng Anh cho 0.3.7
 
 - Trên bản dựng từ commit [3d91d1f](https://github.com/datzx1102/screen-rtsp/commit/3d91d1f7ff6fd3dd61b13c6958a733ab20f0c0b2), lint, 7 unit test Rust, 5 test CLI và 6 unit test Python đều đạt. Đã đối chiếu danh sách cờ trong trang tham chiếu với trợ giúp của binary. Bài portal trên D-Bus riêng xác nhận thông báo tiếng Anh khi hủy hoặc thu hồi quyền Wayland.

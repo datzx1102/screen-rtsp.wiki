@@ -14,6 +14,18 @@ Trên X11, vùng capture được tính khi bắt đầu. Dừng phát trước 
 
 Trong **Settings**, chọn **Output resolution → Custom** để hiện ô **Width × height (px)**. Ví dụ, nhập `3440x1440` cho màn hình siêu rộng hoặc `1080x1920` cho màn hình dọc. Sau khi bắt đầu phát và có client kết nối, mở **Monitoring** và đối chiếu kích thước ở **Output size**. Tra mọi cờ tương ứng, giá trị mặc định và khoảng hợp lệ trong [Tham chiếu CLI](https://github.com/datzx1102/screen-rtsp/wiki/Tham-chieu-CLI).
 
+## Giảm tải CPU tự động
+
+Với **Video codec → H.264** và **Encoder → CPU**, ứng dụng tự chọn một luồng x264 khi đầu ra có cạnh dài tối đa 1920 pixel, cạnh ngắn tối đa 1080 pixel và tốc độ tối đa 30 FPS. Quy tắc này áp dụng cho màn hình ngang, dọc, độ phân giải tùy chỉnh và các mức 720p, 1080p.
+
+Khi chọn **Original** trên X11, ứng dụng lấy kích thước màn hình đã chọn. Với **Original** trên Wayland, kích thước khung có thể chưa xác định khi tạo encoder. Trong trường hợp đó, khi vượt ngưỡng hoặc khi dùng H.265, ứng dụng để encoder tự chọn số luồng. Ứng dụng chọn cấu hình lúc khởi động luồng.
+
+```sh
+./screen-rtsp-*.AppImage serve --monitor DP-6 --stats
+```
+
+Một luồng mã hóa có thể làm tăng thời gian xử lý mỗi khung. Khi đã có client, xem **Process CPU**, **Encoding latency**, **FPS** và **Dropped frames** trong tab **Monitoring**. Nếu số khung bị bỏ tăng, có thể chọn NVIDIA NVENC trên máy hỗ trợ, hoặc giảm FPS hay kích thước đầu ra.
+
 ## Mã hóa bằng GPU
 
 Máy phát cần GPU NVIDIA hỗ trợ codec đã chọn và driver Linux có thư viện NVENC. Ứng dụng thử mở phiên NVENC trước khi báo URL. Nếu GUI báo lỗi, kiểm tra driver hoặc chọn **CPU**. Chế độ CPU dùng được trên máy thiếu GPU NVIDIA.

@@ -26,6 +26,7 @@ Dùng cùng một tệp AppImage để mở GUI hoặc chạy máy chủ RTSP. C
 | `--resolution SIZE` | `original` | `original` dùng kích thước nguồn, `1080p` xuất 1920×1080, `720p` xuất 1280×720. Để nhập kích thước riêng, dùng `WIDTHxHEIGHT`, ví dụ `1080x1920`. Chấp nhận dấu `x`, `X` hoặc `×`. Mỗi chiều phải là số chẵn từ 2 đến 32766 pixel, trong khả năng của encoder. Khi tỷ lệ nguồn khác khung đích, ứng dụng giữ tỷ lệ hình và thêm viền. |
 | `--codec CODEC` | `h264` | `h264` (H.264/AVC) hoặc `h265` (H.265/HEVC). Chọn codec mà máy xem có thể giải mã. |
 | `--encoder ENCODER` | `cpu` | `cpu` dùng x264 hoặc x265. `nvidia` dùng NVENC và cần GPU cùng driver hỗ trợ codec đã chọn. Nếu khởi tạo NVENC thất bại, máy chủ báo lỗi. Chạy lại với `--encoder cpu` để dùng CPU. |
+| `--low-cpu` | Tự động với H.264 đến 1080p30 khi biết kích thước đầu ra | Cờ tùy chọn để ép giới hạn số luồng CPU kể cả với H.265 hoặc đầu ra lớn hơn. Có thể làm giảm FPS. Chỉ dùng cùng encoder CPU. [Cách chọn tự động](https://github.com/datzx1102/screen-rtsp/wiki/Cau-hinh-luong) |
 | `--stats`, `--stat` | Tắt | Hai tên cho cùng một cờ, không nhận giá trị. In thống kê luồng, tài nguyên máy phát và từng client mỗi giây. Trong GUI, mở tab **Monitoring** để xem các số liệu này. |
 | `-h`, `--help` | — | In trợ giúp cho `serve` rồi thoát. |
 
