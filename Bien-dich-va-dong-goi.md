@@ -29,3 +29,9 @@ sudo apt install curl python3 squashfs-tools gstreamer1.0-tools meson ninja-buil
 Script build Rust ở chế độ release với `Cargo.lock`. Trên Ubuntu 22.04, script kiểm tra SHA-256 của mã nguồn GStreamer rồi build plugin NVENC hỗ trợ preset P4 của driver mới. Có thể chạy bước này trên máy build không có GPU. Sau khi xác minh runtime AppImage, script đóng gói và chạy `--version` từ chính AppImage trước khi xuất hai tệp vào `dist/`. Có thể tái sử dụng tệp tải về qua `GST_BAD_SOURCE_ARCHIVE` và `APPIMAGE_RUNTIME`. [Hướng dẫn chuyển đổi preset NVENC của NVIDIA](https://docs.nvidia.com/video-technologies/video-codec-sdk/13.0/nvenc-preset-migration-guide/index.html)
 
 AppImage mang theo server GStreamer RTSP, x264/x265, plugin capture, plugin NVIDIA và `xrandr`. Để triển khai, chép AppImage và tệp SHA-256 từ `dist/` sang cùng một thư mục trên máy đích. Để đăng lên GitHub Releases, xem [Phát hành](https://github.com/datzx1102/screen-rtsp/wiki/Phat-hanh).
+
+## Ubuntu Server cài tối thiểu
+
+Bản đóng gói có thư mục `usr/lib/fallback` mang theo GTK4, thư viện X11 và các phụ thuộc cần thiết cho CLI. Để kiểm tra bản triển khai, chạy `./screen-rtsp-*.AppImage --version`. Trên X11, chạy `xrandr --listactivemonitors` rồi `./screen-rtsp-*.AppImage list` trong phiên có quyền truy cập màn hình muốn phát. Khi dùng SSH, phiên chuyển tiếp X11 (`ssh -X`) trỏ về màn hình bên máy kết nối. Máy chỉ có console cần một phiên X11 hoặc Wayland để thu hình. GUI cần thêm cấu hình fontconfig và phông chữ của desktop.
+
+Với AppImage v0.3.8 đã đăng trên Releases, lỗi thiếu `libgtk-4.so.1` khi chạy `list` có thể xử lý bằng `sudo apt install --no-install-recommends libgtk-4-1` trên Ubuntu 22.04 hoặc 24.04. [Gói GTK4 của Ubuntu](https://packages.ubuntu.com/search?keywords=libgtk-4-1)

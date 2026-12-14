@@ -18,7 +18,7 @@
 
 ## Đóng gói
 
-Định dạng triển khai là AppImage Type 2 cho Ubuntu Desktop x86_64. `scripts/release-appimage.sh` build bằng Cargo và tạo hai tệp trong `dist/`. `packaging/AppRun` thiết lập môi trường để tiến trình phát tìm được GStreamer, các plugin và scanner trong gói. GTK4, PipeWire, desktop portal và driver dùng phiên bản của hệ điều hành đích. Quy trình build và kiểm tra checksum nằm ở trang [Biên dịch và đóng gói](https://github.com/datzx1102/screen-rtsp/wiki/Bien-dich-va-dong-goi).
+Định dạng triển khai là AppImage Type 2 cho Ubuntu Desktop x86_64. `scripts/release-appimage.sh` build bằng Cargo và tạo hai tệp trong `dist/`. `packaging/AppRun` thiết lập môi trường để tiến trình phát tìm được GStreamer, các plugin và scanner trong gói. AppRun ưu tiên GTK4 và các thư viện desktop đã cài trong thư mục đa kiến trúc của Ubuntu. Với thư viện còn thiếu, dynamic loader lấy bản dự phòng từ `usr/lib/fallback` trong AppImage. Máy đích cung cấp glibc, phiên hiển thị và driver. Trên Wayland, desktop còn cung cấp dịch vụ PipeWire và portal. Quy trình build và kiểm tra checksum nằm ở trang [Biên dịch và đóng gói](https://github.com/datzx1102/screen-rtsp/wiki/Bien-dich-va-dong-goi).
 
 Trên Ubuntu 22.04, bước đóng gói gọi `scripts/build-nvcodec.sh` để build plugin GStreamer 1.20 có hỗ trợ preset P4 khi driver NVIDIA chỉ cung cấp preset mới. Gói kèm mã nguồn, bản vá và thư viện mã hóa CPU. Máy build có thể tạo AppImage khi không có GPU. Máy phát chỉ cần GPU NVIDIA và driver NVENC khi người vận hành chọn NVIDIA.
 
