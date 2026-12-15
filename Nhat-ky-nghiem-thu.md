@@ -1,5 +1,23 @@
 # Nhật ký nghiệm thu
 
+## 15/12/2026 · Nghiệm thu [v0.3.10](https://github.com/datzx1102/screen-rtsp/releases/tag/v0.3.10)
+
+AppImage tải từ GitHub Releases báo phiên bản 0.3.10 và khớp cả tệp SHA-256 lẫn mã băm của GitHub. Trên X11 ảo, bộ kiểm thử đã giải mã H.264 và H.265 trên CPU và NVIDIA RTX A4000 qua TCP và UDP, kiểm tra màu từ khung đầu tiên, hai client và kết nối lại. GUI đã qua kiểm tra chọn màn hình, đổi độ phân giải, giám sát, dừng phát và thoát. Portal Wayland giả lập đã qua kiểm tra hủy và thu hồi quyền.
+
+## 15/12/2026 · Giảm CPU khi thu X11 và mã hóa NVENC
+
+Đo trên Ubuntu 22.04, 8 CPU logic, RTX A4000, Xvfb 1920×1080 với nền chữ. Bảng ghi trung bình hai lượt đo riêng cho từng cấu hình. Mỗi lượt khởi động 2,4 giây rồi đo CPU tiến trình trong 5 giây, chia cho tổng công suất 8 CPU logic. Screen RTSP bật thống kê và có một client RTSP/TCP trên localhost. Client, Xvfb và tiến trình tạo cảnh được tính riêng.
+
+| Cảnh | FFmpeg ghi MKV | v0.3.9 NVENC | Bản thử NVENC | v0.3.9 CPU | Bản thử CPU |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Kéo cửa sổ | 0,82% | 4,96% | 1,31% | 10,40% | 7,50% |
+| Cuộn chữ toàn màn hình | 0,94% | 8,95% | 1,41% | 14,88% | 8,03% |
+| Màn hình tĩnh | 0,83% | 2,40% | 1,36% | — | — |
+
+FFmpeg và các cột NVENC dùng H.265, 25 FPS và bitrate mục tiêu 3500 kbit/s. FFmpeg dùng VBR, preset P6, lookahead 20 khung và GOP 10 giây. Luồng RTSP dùng CBR, độ trễ thấp và GOP một giây. Hai cột CPU dùng H.264 mặc định 30 FPS, 4000 kbit/s. Khi chỉ thay cách chụp X11 và dùng plugin cũ với BGRA, một lượt kéo cửa sổ trên NVENC dùng 2,42% CPU.
+
+Các lượt đo bản thử đạt trung bình khoảng 25 hoặc 30 FPS theo cấu hình và báo 0 khung bị bỏ ở hàng đợi. Trung vị độ trễ mã hóa H.265/NVENC khoảng 5,3–5,4 ms. So với v0.3.9, cả 95 khung H.265 đầu tiên sau giải mã của cảnh tĩnh có dữ liệu điểm ảnh trùng khớp. Khi màn hình tĩnh, tải riêng của Xvfb tăng từ 0,05% lên 0,56% do đọc lại cả vùng ảnh. Chi phí đọc trên màn hình vật lý phụ thuộc trình điều khiển và băng thông bộ nhớ.
+
 ## 03/12/2026 · Tự động giới hạn luồng H.264 trên CPU
 
 Đo AppImage trên Xvfb 1920×1080, 30 FPS, 4000 kbit/s, một client TCP và bật thống kê. Bản thử chạy bằng cấu hình mặc định của lệnh `serve`, không truyền cờ giới hạn luồng. CPU là phần trăm tổng công suất 8 CPU logic mà tiến trình server sử dụng trong 5 giây sau giai đoạn kết nối.
